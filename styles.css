@@ -422,14 +422,18 @@ h1, h2, h3, h4, .navbar-brand {
 }
 
 .contact-btn-uniform {
-  min-width: 285px;
+  width: 145px;
+  height: 40px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  white-space: nowrap;
   text-align: center;
 }
 
 @media (max-width: 575px) {
   .contact-btn-uniform {
-    width: 100%;
-    min-width: 0;
+    width: calc(50% - 4px);
   }
 }
