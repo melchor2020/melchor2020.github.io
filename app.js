@@ -43,6 +43,7 @@ const projects = [
   {
     name: "infra-docker-observability-stack",
     category: "devops",
+    icon: "bi-activity",
     tags: ["Docker", "Nginx", "Prometheus", "Grafana"],
     url: "https://github.com/melchor2020/infra-docker-observability-stack",
     desc_es: "Stack de observabilidad y alta disponibilidad con Docker Compose, Prometheus, alertas y documentación técnica.",
@@ -51,6 +52,7 @@ const projects = [
   {
     name: "ai-agents-n8n-blueprints",
     category: "ai",
+    icon: "bi-robot",
     tags: ["n8n", "AI Agents", "RAG", "JSON"],
     url: "https://github.com/melchor2020/ai-agents-n8n-blueprints",
     desc_es: "Flujos de n8n listos para producción para triaje de incidentes y asistentes RAG con guardrails de seguridad.",
@@ -59,6 +61,7 @@ const projects = [
   {
     name: "python-devops-toolkit",
     category: "devops",
+    icon: "bi-terminal-fill",
     tags: ["Python", "Bash", "Linux", "PostgreSQL"],
     url: "https://github.com/melchor2020/python-devops-toolkit",
     desc_es: "Auditoría de hardening Linux, respaldos PostgreSQL verificados con SHA-256 y health checks en Python.",
@@ -67,6 +70,7 @@ const projects = [
   {
     name: "fullstack-php-bootstrap-portal",
     category: "web",
+    icon: "bi-window-stack",
     tags: ["PHP 8.2", "MVC", "PDO", "Bootstrap 5"],
     url: "https://github.com/melchor2020/fullstack-php-bootstrap-portal",
     desc_es: "Portal web full-stack con arquitectura MVC, MariaDB/MySQL (PDO) y CRUD completo de servicios.",
@@ -75,6 +79,7 @@ const projects = [
   {
     name: "delphi-lazarus-c-systems-lab",
     category: "systems",
+    icon: "bi-chat-dots-fill",
     tags: ["Delphi", "Lazarus", "C", "Webhook"],
     url: "https://github.com/melchor2020/delphi-lazarus-c-systems-lab",
     desc_es: "Cliente de chat para PC en Delphi/Lazarus y CLI en C (libcurl) conectado por webhook a agente IA en n8n.",
@@ -83,6 +88,7 @@ const projects = [
   {
     name: "android-velocimetro-app-client",
     category: "systems",
+    icon: "bi-speedometer2",
     tags: ["Delphi 12 CE", "FMX", "Android", "JSON"],
     url: "https://github.com/melchor2020/android-velocimetro-app-client",
     desc_es: "Velocímetro GPS en Delphi 12 CE con estadísticas persistentes en JSON, API de clima y espejo en Android Studio.",
@@ -101,17 +107,21 @@ function renderProjects() {
 
   grid.innerHTML = filtered.map(p => `
     <div class="col-md-6 col-lg-4">
-      <div class="card bg-dark border-secondary h-100 project-card">
-        <div class="card-body d-flex flex-column">
-          <h3 class="h6 fw-bold text-info mb-2">${p.name}</h3>
-          <p class="small text-secondary flex-grow-1">${currentLang === "es" ? p.desc_es : p.desc_en}</p>
-          <div class="d-flex flex-wrap gap-1 mb-3">
-            ${p.tags.map(t => `<span class="badge bg-black border border-secondary text-light">${t}</span>`).join("")}
+      <div class="glass-card p-4 h-100 d-flex flex-column">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div class="icon-box bg-info-subtle text-info">
+            <i class="bi ${p.icon}"></i>
           </div>
-          <a href="${p.url}" target="_blank" rel="noopener" class="btn btn-outline-info btn-sm w-100">
-            ${i18n[currentLang].view_repo}
-          </a>
+          <span class="badge bg-black border border-secondary-subtle text-secondary text-uppercase">${p.category}</span>
         </div>
+        <h3 class="h6 fw-bold text-light mb-2 font-mono">${p.name}</h3>
+        <p class="small text-secondary flex-grow-1 mb-3">${currentLang === "es" ? p.desc_es : p.desc_en}</p>
+        <div class="d-flex flex-wrap gap-1 mb-3">
+          ${p.tags.map(t => `<span class="badge-chip">${t}</span>`).join("")}
+        </div>
+        <a href="${p.url}" target="_blank" rel="noopener" class="btn btn-outline-info btn-sm rounded-pill w-100 fw-semibold">
+          <i class="bi bi-box-arrow-up-right me-1"></i>${i18n[currentLang].view_repo}
+        </a>
       </div>
     </div>
   `).join("");
@@ -123,7 +133,8 @@ function applyLanguage() {
     const key = el.getAttribute("data-i18n");
     if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
   });
-  document.getElementById("langToggle").textContent = currentLang === "es" ? "EN" : "ES";
+  const toggleBtn = document.getElementById("langToggle");
+  toggleBtn.innerHTML = `<i class="bi bi-translate me-1"></i>${currentLang === "es" ? "EN" : "ES"}`;
   renderProjects();
 }
 
