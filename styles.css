@@ -420,3 +420,16 @@ h1, h2, h3, h4, .navbar-brand {
   .float-bottom { left: 12px; bottom: 12px; }
   .hero-card-img { height: 320px; }
 }
+
+.contact-btn-uniform {
+  min-width: 285px;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 575px) {
+  .contact-btn-uniform {
+    width: 100%;
+    min-width: 0;
+  }
+}
