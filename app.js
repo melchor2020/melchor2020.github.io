@@ -35,6 +35,8 @@ const i18n = {
     about_btn: "Ver Perfil en LinkedIn",
     cta_title: "Construyamos Algo Extraordinario Juntos",
     cta_sub: "¿Tienes un proyecto en mente en infraestructura Cloud, SRE, ciberseguridad o automatización con IA? Conversemos hoy."
+    btn_contact_email: "Contactos",
+    btn_contact_call: "Llamadas",
   },
   en: {
     nav_home: "Home",
@@ -72,6 +74,8 @@ const i18n = {
     about_btn: "View LinkedIn Profile",
     cta_title: "Let's Build Something Amazing Together",
     cta_sub: "Have a project in mind involving Cloud infrastructure, SRE, cybersecurity, or AI automation? Let's turn your ideas into reality."
+    btn_contact_email: "Contact",
+    btn_contact_call: "Call",
   }
 };
 
@@ -287,3 +291,24 @@ document.querySelectorAll(".filter-pill").forEach(btn => {
 });
 
 document.addEventListener("DOMContentLoaded", applyLanguage);
+
+const teamsBtn = document.getElementById("teamsBtn");
+if (teamsBtn) {
+  teamsBtn.addEventListener("click", () => {
+    const teamsUser = "melchor.morales.garcia";
+    navigator.clipboard.writeText(teamsUser).then(() => {
+      const msg = document.getElementById("teamsToastMsg");
+      if (msg) {
+        msg.innerHTML = currentLang === "es"
+          ? `MS Teams: <strong>${teamsUser}</strong> copiado al portapapeles.`
+          : `MS Teams: <strong>${teamsUser}</strong> copied to clipboard.`;
+      }
+      const toastEl = document.getElementById("teamsToast");
+      if (toastEl && window.bootstrap) {
+        new bootstrap.Toast(toastEl, { delay: 3000 }).show();
+      }
+    }).catch(() => {
+      prompt("MS Teams:", teamsUser);
+    });
+  });
+}
