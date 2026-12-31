@@ -1,49 +1,101 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Melchor Morales | Senior SRE, DevOps &amp; AI Automation</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 & Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="bg-dark text-light">
+<body>
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-secondary sticky-top">
+  <!-- Navbar Glass -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="#">melchor2020<span class="text-info">.dev</span></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+        <span class="brand-dot"></span>
+        <span>melchor2020<span class="text-gradient">.dev</span></span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
           <li class="nav-item"><a class="nav-link" href="#kpis" data-i18n="nav_kpis">Impacto</a></li>
           <li class="nav-item"><a class="nav-link" href="#stack" data-i18n="nav_stack">Stack</a></li>
           <li class="nav-item"><a class="nav-link" href="#projects" data-i18n="nav_projects">Proyectos</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="nav_contact">Contacto</a></li>
-          <li class="nav-item ms-lg-2">
-            <button id="langToggle" class="btn btn-outline-info btn-sm fw-semibold">EN</button>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <button id="langToggle" class="btn btn-sm btn-outline-info rounded-pill px-3 fw-semibold">
+              <i class="bi bi-translate me-1"></i>EN
+            </button>
           </li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <header class="hero-section py-5">
-    <div class="container py-4">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-8">
-          <span class="badge bg-info text-dark mb-3" data-i18n="hero_badge">Disponible para proyectos Remotos / Internacionales</span>
-          <h1 class="display-5 fw-bold mb-3">Melchor Armando Morales García</h1>
-          <p class="lead text-secondary mb-4" data-i18n="hero_sub">
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="hero-glow"></div>
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="status-pill mb-3">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero_badge">Disponible para proyectos Remotos / Internacionales</span>
+          </div>
+          <h1 class="display-4 fw-extrabold mb-3 lh-tight">
+            Melchor Armando <span class="text-gradient">Morales García</span>
+          </h1>
+          <p class="lead text-secondary-light mb-4" data-i18n="hero_sub">
             Senior IT / SRE, DevOps, Automatización con IA (n8n) y Desarrollo Full-Stack &amp; Sistemas (Python, Bash, PHP, Delphi, C, Android).
           </p>
-          <div class="d-flex flex-wrap gap-2">
-            <a href="#projects" class="btn btn-info text-dark fw-semibold px-4" data-i18n="hero_cta_projects">Ver Portafolio</a>
-            <a href="https://github.com/melchor2020" target="_blank" rel="noopener" class="btn btn-outline-light px-4">GitHub</a>
-            <a href="https://www.linkedin.com/in/melchor-morales-garcia-37538730" target="_blank" rel="noopener" class="btn btn-outline-secondary px-4">LinkedIn</a>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#projects" class="btn btn-info text-dark fw-bold px-4 py-2 rounded-pill shadow-glow">
+              <i class="bi bi-grid-1x2-fill me-2"></i><span data-i18n="hero_cta_projects">Ver Portafolio</span>
+            </a>
+            <a href="https://github.com/melchor2020" target="_blank" rel="noopener" class="btn btn-outline-light px-4 py-2 rounded-pill">
+              <i class="bi bi-github me-2"></i>GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/melchor-morales-garcia-37538730" target="_blank" rel="noopener" class="btn btn-outline-secondary px-4 py-2 rounded-pill">
+              <i class="bi bi-linkedin me-2"></i>LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <!-- Terminal Card -->
+        <div class="col-lg-5">
+          <div class="terminal-card shadow-lg">
+            <div class="terminal-header d-flex align-items-center justify-content-between">
+              <div class="d-flex gap-2">
+                <span class="t-dot bg-danger"></span>
+                <span class="t-dot bg-warning"></span>
+                <span class="t-dot bg-success"></span>
+              </div>
+              <span class="small text-secondary font-mono">melchor@sre-lab:~</span>
+            </div>
+            <div class="terminal-body font-mono small">
+              <p class="mb-2"><span class="text-info">$</span> whoami</p>
+              <p class="text-light mb-3">senior-sre | devops | ai-automation</p>
+              <p class="mb-2"><span class="text-info">$</span> cat stack.json</p>
+              <p class="text-success mb-1">{</p>
+              <p class="ms-3 mb-1">"infra": ["Linux", "Docker", "Nginx"],</p>
+              <p class="ms-3 mb-1">"observability": ["Prometheus", "Grafana"],</p>
+              <p class="ms-3 mb-1">"ai": ["n8n", "RAG", "Webhooks"],</p>
+              <p class="ms-3 mb-1">"dev": ["Python", "PHP", "Delphi", "C"]</p>
+              <p class="text-success mb-3">}</p>
+              <p class="mb-0"><span class="text-info">$</span> status --portfolio <span class="badge bg-success-subtle text-success border border-success-subtle ms-1">ONLINE 100%</span></p>
+            </div>
           </div>
         </div>
       </div>
@@ -51,30 +103,34 @@
   </header>
 
   <!-- KPIs -->
-  <section id="kpis" class="py-5 bg-black border-top border-bottom border-secondary">
+  <section id="kpis" class="py-5 section-alt">
     <div class="container">
-      <div class="row g-4 text-center">
-        <div class="col-6 col-md-3">
-          <div class="kpi-card p-3 rounded border border-secondary">
-            <h2 class="text-info fw-bold mb-1">7+</h2>
+      <div class="row g-4">
+        <div class="col-6 col-lg-3">
+          <div class="glass-card p-4 text-center h-100">
+            <div class="kpi-icon mb-2"><i class="bi bi-git"></i></div>
+            <h2 class="fw-extrabold text-gradient mb-1">7+</h2>
             <p class="small text-secondary mb-0" data-i18n="kpi_repos">Repositorios Públicos</p>
           </div>
         </div>
-        <div class="col-6 col-md-3">
-          <div class="kpi-card p-3 rounded border border-secondary">
-            <h2 class="text-info fw-bold mb-1">100%</h2>
+        <div class="col-6 col-lg-3">
+          <div class="glass-card p-4 text-center h-100">
+            <div class="kpi-icon mb-2"><i class="bi bi-file-earmark-text"></i></div>
+            <h2 class="fw-extrabold text-gradient mb-1">100%</h2>
             <p class="small text-secondary mb-0" data-i18n="kpi_docs">Docs Bilingües (EN/ES)</p>
           </div>
         </div>
-        <div class="col-6 col-md-3">
-          <div class="kpi-card p-3 rounded border border-secondary">
-            <h2 class="text-info fw-bold mb-1">24/7</h2>
+        <div class="col-6 col-lg-3">
+          <div class="glass-card p-4 text-center h-100">
+            <div class="kpi-icon mb-2"><i class="bi bi-shield-check"></i></div>
+            <h2 class="fw-extrabold text-gradient mb-1">24/7</h2>
             <p class="small text-secondary mb-0" data-i18n="kpi_ops">Enfoque SRE &amp; DR</p>
           </div>
         </div>
-        <div class="col-6 col-md-3">
-          <div class="kpi-card p-3 rounded border border-secondary">
-            <h2 class="text-info fw-bold mb-1">6+</h2>
+        <div class="col-6 col-lg-3">
+          <div class="glass-card p-4 text-center h-100">
+            <div class="kpi-icon mb-2"><i class="bi bi-layers"></i></div>
+            <h2 class="fw-extrabold text-gradient mb-1">6+</h2>
             <p class="small text-secondary mb-0" data-i18n="kpi_langs">Lenguajes &amp; Stacks</p>
           </div>
         </div>
@@ -85,29 +141,59 @@
   <!-- Stack -->
   <section id="stack" class="py-5">
     <div class="container">
-      <h2 class="h3 fw-bold mb-4" data-i18n="stack_title">Stack Tecnológico</h2>
-      <div class="row g-3">
+      <div class="text-center mb-5">
+        <span class="text-info small fw-semibold text-uppercase tracking-wide">Core Expertise</span>
+        <h2 class="h2 fw-bold mt-1" data-i18n="stack_title">Stack Tecnológico</h2>
+      </div>
+      <div class="row g-4">
         <div class="col-md-4">
-          <div class="card bg-black border-secondary h-100">
-            <div class="card-body">
-              <h3 class="h6 text-info fw-bold">Infraestructura / DevOps / SRE</h3>
-              <p class="small text-secondary mb-0">Linux, Docker, Nginx, Prometheus, Grafana, Alertmanager, PostgreSQL, Bash (`set -euo pipefail`), Python.</p>
+          <div class="glass-card p-4 h-100">
+            <div class="icon-box bg-info-subtle text-info mb-3">
+              <i class="bi bi-hdd-network-fill"></i>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Infraestructura / DevOps / SRE</h3>
+            <p class="small text-secondary mb-3">
+              Linux, Docker, Nginx, Prometheus, Grafana, Alertmanager, PostgreSQL, Bash (<code>set -euo pipefail</code>) y Python.
+            </p>
+            <div class="d-flex flex-wrap gap-1">
+              <span class="badge-chip">Docker</span>
+              <span class="badge-chip">Prometheus</span>
+              <span class="badge-chip">PostgreSQL</span>
+              <span class="badge-chip">Bash</span>
             </div>
           </div>
         </div>
         <div class="col-md-4">
-          <div class="card bg-black border-secondary h-100">
-            <div class="card-body">
-              <h3 class="h6 text-info fw-bold">IA &amp; Automatización</h3>
-              <p class="small text-secondary mb-0">n8n Orchestration, AI Agents, RAG Pipelines, Webhooks HTTP/JSON, Guardrails &amp; Prompt Security.</p>
+          <div class="glass-card p-4 h-100">
+            <div class="icon-box bg-primary-subtle text-primary mb-3">
+              <i class="bi bi-robot"></i>
+            </div>
+            <h3 class="h5 fw-bold mb-2">IA &amp; Automatización</h3>
+            <p class="small text-secondary mb-3">
+              n8n Orchestration, AI Agents, RAG Pipelines, Webhooks HTTP/JSON, Guardrails y seguridad de prompts.
+            </p>
+            <div class="d-flex flex-wrap gap-1">
+              <span class="badge-chip">n8n</span>
+              <span class="badge-chip">AI Agents</span>
+              <span class="badge-chip">RAG</span>
+              <span class="badge-chip">JSON</span>
             </div>
           </div>
         </div>
         <div class="col-md-4">
-          <div class="card bg-black border-secondary h-100">
-            <div class="card-body">
-              <h3 class="h6 text-info fw-bold">Full-Stack, Escritorio &amp; Móvil</h3>
-              <p class="small text-secondary mb-0">PHP 8.2+ (MVC/PDO), MariaDB/MySQL, Bootstrap 5, HTML5/CSS3/JS, Delphi 12 CE (FMX), Lazarus, C (libcurl), Android Studio (Kotlin).</p>
+          <div class="glass-card p-4 h-100">
+            <div class="icon-box bg-success-subtle text-success mb-3">
+              <i class="bi bi-code-slash"></i>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Full-Stack, Escritorio &amp; Móvil</h3>
+            <p class="small text-secondary mb-3">
+              PHP 8.2+ (MVC/PDO), MariaDB/MySQL, Bootstrap 5, HTML5/CSS3/JS, Delphi 12 CE (FMX), Lazarus, C (libcurl) y Android Studio (Kotlin).
+            </p>
+            <div class="d-flex flex-wrap gap-1">
+              <span class="badge-chip">PHP 8.2</span>
+              <span class="badge-chip">Delphi 12</span>
+              <span class="badge-chip">C</span>
+              <span class="badge-chip">Kotlin</span>
             </div>
           </div>
         </div>
@@ -116,16 +202,19 @@
   </section>
 
   <!-- Galería con filtros -->
-  <section id="projects" class="py-5 bg-black border-top border-secondary">
+  <section id="projects" class="py-5 section-alt">
     <div class="container">
-      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
-        <h2 class="h3 fw-bold mb-0" data-i18n="projects_title">Galería de Proyectos</h2>
-        <div class="btn-group flex-wrap" role="group" aria-label="Project filters">
-          <button class="btn btn-sm btn-info text-dark filter-btn active" data-filter="all" data-i18n="filter_all">Todos</button>
-          <button class="btn btn-sm btn-outline-secondary filter-btn" data-filter="devops">DevOps / SRE</button>
-          <button class="btn btn-sm btn-outline-secondary filter-btn" data-filter="ai">AI / n8n</button>
-          <button class="btn btn-sm btn-outline-secondary filter-btn" data-filter="web">Web Full-Stack</button>
-          <button class="btn btn-sm btn-outline-secondary filter-btn" data-filter="systems">Desktop / Mobile</button>
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end mb-4 gap-3">
+        <div>
+          <span class="text-info small fw-semibold text-uppercase tracking-wide">GitHub Showcase</span>
+          <h2 class="h2 fw-bold mt-1 mb-0" data-i18n="projects_title">Galería de Proyectos</h2>
+        </div>
+        <div class="d-flex flex-wrap gap-2" role="group" aria-label="Project filters">
+          <button class="btn btn-sm btn-info text-dark rounded-pill px-3 filter-btn active" data-filter="all" data-i18n="filter_all">Todos</button>
+          <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 filter-btn" data-filter="devops">DevOps / SRE</button>
+          <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 filter-btn" data-filter="ai">AI / n8n</button>
+          <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 filter-btn" data-filter="web">Web Full-Stack</button>
+          <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 filter-btn" data-filter="systems">Desktop / Mobile</button>
         </div>
       </div>
 
@@ -134,21 +223,33 @@
   </section>
 
   <!-- Contacto -->
-  <section id="contact" class="py-5 border-top border-secondary">
-    <div class="container text-center">
-      <h2 class="h3 fw-bold mb-3" data-i18n="contact_title">Contacto</h2>
-      <p class="text-secondary mb-4" data-i18n="contact_sub">
-        ¿Buscas apoyo en infraestructura Linux, observabilidad, automatización con n8n o desarrollo a medida? Conversemos.
-      </p>
-      <div class="d-flex justify-content-center flex-wrap gap-3">
-        <a href="https://www.linkedin.com/in/melchor-morales-garcia-37538730" target="_blank" rel="noopener" class="btn btn-info text-dark fw-semibold px-4">LinkedIn</a>
-        <a href="https://github.com/melchor2020" target="_blank" rel="noopener" class="btn btn-outline-light px-4">GitHub</a>
+  <section id="contact" class="py-5">
+    <div class="container">
+      <div class="cta-box text-center p-5 rounded-4">
+        <span class="text-info small fw-semibold text-uppercase tracking-wide">Let's Build Together</span>
+        <h2 class="h2 fw-bold mt-2 mb-3" data-i18n="contact_title">Contacto</h2>
+        <p class="text-secondary-light mx-auto mb-4" style="max-width: 620px;" data-i18n="contact_sub">
+          ¿Buscas apoyo en infraestructura Linux, observabilidad, automatización con n8n o desarrollo a medida? Conversemos.
+        </p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+          <a href="https://www.linkedin.com/in/melchor-morales-garcia-37538730" target="_blank" rel="noopener" class="btn btn-info text-dark fw-bold px-4 py-2 rounded-pill shadow-glow">
+            <i class="bi bi-linkedin me-2"></i>LinkedIn
+          </a>
+          <a href="https://github.com/melchor2020" target="_blank" rel="noopener" class="btn btn-outline-light px-4 py-2 rounded-pill">
+            <i class="bi bi-github me-2"></i>GitHub
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer class="py-3 text-center small text-secondary border-top border-secondary">
-    © 2026 Melchor Armando Morales García — <a href="https://github.com/melchor2020/melchor2020.github.io" class="link-info text-decoration-none">melchor2020.github.io</a>
+  <footer class="py-4 text-center small text-secondary border-top border-secondary-subtle">
+    <div class="container">
+      © 2026 Melchor Armando Morales García —
+      <a href="https://github.com/melchor2020/melchor2020.github.io" class="link-info text-decoration-none fw-semibold">
+        melchor2020.github.io
+      </a>
+    </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
