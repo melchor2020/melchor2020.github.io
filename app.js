@@ -34,7 +34,7 @@ const i18n = {
     about_p2: "Especialista en Inteligencia Artificial aplicada, orquestación de Agentes IA autónomos (n8n), contenedores (Docker, Kubernetes), ingeniería de confiabilidad (SRE/DevOps) y desarrollo Full Stack. Historial comprobado sosteniendo disponibilidades superiores al 99.9% en operaciones 24/7 para Europa y liderando proyectos tecnológicos estratégicos.",
     about_btn: "Ver Perfil en LinkedIn",
     cta_title: "Construyamos Algo Extraordinario Juntos",
-    cta_sub: "¿Tienes un proyecto en mente en infraestructura Cloud, SRE, ciberseguridad o automatización con IA? Conversemos hoy."
+    cta_sub: "¿Tienes un proyecto en mente en infraestructura Cloud, SRE, ciberseguridad o automatización con IA? Conversemos hoy.",
     btn_contact_email: "Contactos",
     btn_contact_call: "Llamadas",
   },
@@ -73,7 +73,7 @@ const i18n = {
     about_p2: "Specialist in applied Artificial Intelligence, autonomous AI Agent orchestration (n8n), containers (Docker, Kubernetes), Site Reliability Engineering (SRE/DevOps), and Full Stack development. Proven track record maintaining >99.9% availability in 24/7 European operations and leading strategic technology projects.",
     about_btn: "View LinkedIn Profile",
     cta_title: "Let's Build Something Amazing Together",
-    cta_sub: "Have a project in mind involving Cloud infrastructure, SRE, cybersecurity, or AI automation? Let's turn your ideas into reality."
+    cta_sub: "Have a project in mind involving Cloud infrastructure, SRE, cybersecurity, or AI automation? Let's turn your ideas into reality.",
     btn_contact_email: "Contact",
     btn_contact_call: "Call",
   }
